@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overlay Gaming Cyberpunk</title>
+<style>
+  /* Reset base */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Orbitron', sans-serif;
+    background: #0a0a0a; /* Nero di base */
+    overflow: hidden;
+  }
+
+  /* Sfondo cyberpunk animato */
+  .background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0f0f2f, #0f1f3f);
+    overflow: hidden;
+  }
+
+  .neon-line {
+    position: absolute;
+    width: 2px;
+    height: 200%;
+    background: linear-gradient(to bottom, #00ffff, transparent);
+    animation: moveLine 4s linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes moveLine {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  /* Overlay centrale */
+  .overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    border: 3px solid #00f0ff;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #00f0ff, 0 0 60px #00f0ff inset;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 20px #00f0ff, 0 0 40px #00f0ff inset; }
+    100% { box-shadow: 0 0 40px #00f0ff, 0 0 80px #00f0ff inset; }
+  }
+
+  /* Elementi interni dell'overlay */
+  .top-bar, .bottom-bar {
+    height: 40px;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00f0ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* Animazione testo lampeggiante */
+  .blinking {
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+
+  /* Animazione linee diagonali sullo sfondo */
+  .diagonal {
+    position: absolute;
+    width: 200%;
+    height: 2px;
+    background: linear-gradient(to right, #00f0ff, transparent);
+    animation: moveDiagonal 5s linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes moveDiagonal {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="background">
+  <!-- Linee verticali neon -->
+  <div class="neon-line" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="neon-line" style="left: 30%; animation-delay: 1s;"></div>
+  <div class="neon-line" style="left: 50%; animation-delay: 2s;"></div>
+  <div class="neon-line" style="left: 70%; animation-delay: 3s;"></div>
+
+  <!-- Linee diagonali -->
+  <div class="diagonal" style="top: 20%;"></div>
+  <div class="diagonal" style="top: 50%;"></div>
+  <div class="diagonal" style="top: 80%;"></div>
+</div>
+
+<div class="overlay">
+  <div class="top-bar blinking">LIVE</div>
+  <div class="bottom-bar blinking">STATUS: ONLINE</div>
+</div>
+
+</body>
+</html>
